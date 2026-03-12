@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Exercises</title>
+</head>
+
+<body>
+    <h2>Check console for output</h2>
+    <button onclick="runAll()">Run All Examples</button>
+
+    <script>
+        function variableScopeExample() {
+            var a = "I am var";
+            let b = "I am let";
+            const c = "I am const";
+
+            console.log("Outside block:");
+            console.log(a, b, c);
+
+            if (true) {
+                var x = "var inside block";
+                let y = "let inside block";
+                const z = "const inside block";
+                console.log("Inside block:", x, y, z);
+            }
+
+            console.log("Outside block again:");
+            console.log("var x:", x);
+        }
+
+        const fruits = ["apple", "banana", "cherry", "date", "elderberry"];
+        function getSecondFruit(arr) {
+            return arr[1];
+        }
+
+        function modifyArray(arr, newElem) {
+            arr.push(newElem);
+            arr.pop();
+            return arr;
+        }
+
+        function squareNumbers(numbers) {
+            return numbers.map(num => num * num);
+        }
+
+        function filterOddNumbers(numbers) {
+            return numbers.filter(num => num % 2 !== 0);
+        }
+
+        const person = { name: "Alice", age: 25, occupation: "Engineer" };
+        function greetPerson(obj) {
+            console.log(`Hello, my name is ${obj.name}, I am ${obj.age} years old and I work as a ${obj.occupation}.`);
+        }
+
+        function getRectangleArea(rect) {
+            return rect.width * rect.height;
+        }
+
+        function getObjectKeys(obj) {
+            return Object.keys(obj);
+        }
+
+        function mergeObjects(obj1, obj2) {
+            return Object.assign({}, obj1, obj2);
+        }
+
+        function sumArray(numbers) {
+            return numbers.reduce((acc, curr) => acc + curr, 0);
+        }
+
+        function runAll() {
+            console.log("1️⃣ Variable Scope Example:");
+            variableScopeExample();
+
+            console.log("\n2️⃣ Second fruit:", getSecondFruit(fruits));
+
+            console.log("\n3️⃣ Modify Array (push & pop):", modifyArray(["a", "b", "c"], "d"));
+
+            const nums = [1, 2, 3, 4, 5];
+            console.log("\n4️⃣ Squared Numbers:", squareNumbers(nums));
+
+            console.log("\n5️⃣ Odd Numbers:", filterOddNumbers(nums));
+
+            console.log("\n6️⃣ Greet Person:");
+            greetPerson(person);
+
+            const rect = { width: 10, height: 5 };
+            console.log("\n7️⃣ Rectangle Area:", getRectangleArea(rect));
+
+            const obj = { a: 1, b: 2, c: 3 };
+            console.log("\n8️⃣ Object Keys:", getObjectKeys(obj));
+
+            const obj1 = { x: 1, y: 2 };
+            const obj2 = { y: 10, z: 5 };
+            console.log("\n9️⃣ Merged Object:", mergeObjects(obj1, obj2));
+
+            console.log("\n🔟 Sum of Array:", sumArray(nums));
+        }
+    </script>
+</body>
+
+</html>
